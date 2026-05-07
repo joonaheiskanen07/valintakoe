@@ -221,7 +221,7 @@ function GlobalStyles() {
   );
 }
 const SECTION_SECONDS = 90 * 60; // 1,5 h / osa käyttäjän toiveen mukaan
-const STORAGE_KEY = "laakis_harjoitus_v3";
+const STORAGE_KEY = "laakis_harjoitus_v4";
 
 const EXAMS = [
   {
@@ -909,25 +909,17 @@ function hashChoiceKey(key) {
   return hash >>> 0;
 }
 
-function getDisplayChoices(taskId, questionIndex, choices, correctIndex) {
-  const shuffled = choices
+function getDisplayChoices(taskId, questionIndex, choices) {
+  return choices
     .map((choice, originalIndex) => ({
       choice,
       originalIndex,
-      order: hashChoiceKey(`${taskId}|${questionIndex}|${originalIndex}|laakis-v3`),
+      order: hashChoiceKey(`${taskId}|${questionIndex}|${originalIndex}|laakis-v4`),
     }))
     .sort((a, b) => {
       if (a.order !== b.order) return a.order - b.order;
       return a.originalIndex - b.originalIndex;
     });
-
-  if (shuffled.length > 1 && shuffled[0].originalIndex === correctIndex) {
-    const moveTo = ((questionIndex + taskId.charCodeAt(0) + taskId.charCodeAt(taskId.length - 1)) % (shuffled.length - 1)) + 1;
-    const [correctChoice] = shuffled.splice(0, 1);
-    shuffled.splice(moveTo, 0, correctChoice);
-  }
-
-  return shuffled;
 }
 
 function CalculatorBox() {
@@ -1162,7 +1154,7 @@ function App() {
                               <input type="radio" name={`${activeTask.id}-${i}`} checked={(state.answers[activeTask.id]?.[i] ?? "") === ""} onChange={() => updateChoice(activeTask.id, i, "")} />
                               <span>Jätän vastaamatta kysymykseen</span>
                             </label>
-                            {getDisplayChoices(activeTask.id, i, q.choices, q.correctIndex).map(({ choice, originalIndex }) => {
+                            {getDisplayChoices(activeTask.id, i, q.choices).map(({ choice, originalIndex }) => {
                               const selected = Number(state.answers[activeTask.id]?.[i]) === originalIndex;
                               const correct = originalIndex === q.correctIndex;
                               return (
