@@ -470,16 +470,31 @@ const EXAMS = [
             points: 10,
             type: "multiGroup",
             scoring: { correct: 2, wrong: -0.5, blank: 0, minTask: 0 },
-            intro: "Koejärjestelmän laskin on käytössä.",
+            intro: "Valitse kunkin kohdan parhaiten soveltuva vastausvaihtoehto. Koejärjestelmän laskin ja kaavaliite ovat käytössä.",
             questions: [
               {
-                prompt: "Mikä ioneista on tärkein veren oksoniumionien neutraloinnissa?",
-                choices: ["HCO₃⁻", "CO₃²⁻", "PO₄³⁻", "H₂PO₄⁻", "Cl⁻"],
+                prompt: "Diabetesta sairastavilla henkilöillä muodostuu ketoaineita, kun elimistö tuottaa energiaa hajottamalla rasvoja. Tässä prosessissa vereen muodostuu oksoniumioneja, jotka laskevat veren pH-arvoa normaalista arvosta (noin 7,35–7,45). Mikä seuraavista ioneista on tärkein veren oksoniumionien neutraloinnissa?",
+                choices: ["HCO₃⁻", "CO₃²⁻", "PO₄³⁻", "H₂PO₄⁻", "Cl⁻", "SO₄²⁻", "HSO₄⁻", "Na⁺", "K⁺", "Ca²⁺", "Mg²⁺"],
                 correctIndex: 0,
               },
               {
-                prompt: "Kalsiumkarbonaatin hajoamisreaktio on CaCO₃(s) → CaO(s) + CO₂(g). Mikä reaktioentalpian merkki on hajoamiselle tyypillinen?",
-                choices: ["positiivinen", "negatiivinen", "aina nolla", "ei voida päätellä koskaan"],
+                prompt: "Oheisen kuvan sähkökemiallinen systeemi tuottaa sähkövirtaa kahden tunnin ajan. Tänä aikana sinkkielektrodin massa muuttuu 0,25 g. Kuinka paljon hopeaelektrodin massa tällöin muuttuu?",
+                choices: ["0,82 g", "4,0 g", "0,41 g", "0,21 g", "0,30 g"],
+                correctIndex: 0,
+              },
+              {
+                prompt: "Kalsiumkarbonaatin hajoamisreaktion CaCO₃(s) → CaO(s) + CO₂(g) reaktioentalpia määritettiin seuraavien reaktioentalpioiden avulla: 2Ca(s) + 2C(s) + 3O₂(g) → 2CaCO₃(s), ΔH = –2 414 kJ/mol; C(s) + O₂(g) → CO₂(g), ΔH = –393,5 kJ/mol; 2Ca(s) + O₂(g) → 2CaO(s), ΔH = –1 270 kJ/mol. Laske kalsiumkarbonaatin hajoamisreaktion reaktioentalpia.",
+                choices: ["+179 kJ/mol", "–2236 kJ/mol", "+357 kJ/mol", "+1449 kJ/mol", "–357 kJ/mol"],
+                correctIndex: 0,
+              },
+              {
+                prompt: "Vety- (0,440 mol) ja jodikaasua (0,220 mol) suljettiin astiaan, jonka tilavuus oli 100,0 ml. Astiassa tapahtui reaktio H₂(g) + I₂(g) ⇌ 2HI(g). Reaktioseos kuumennettiin 700,0 K:n lämpötilaan. Muodostuneen vetyjodidin pitoisuudeksi dynaamisessa tasapainotilassa määritettiin 2,16 mol/l. Laske reaktion tasapainovakio.",
+                choices: ["1,25", "52,1", "0,482", "1,93", "208"],
+                correctIndex: 0,
+              },
+              {
+                prompt: "Kupari(II)kloridi muodostaa asetoniliuoksessa värillisiä kompleksiyhdisteitä, joissa voi olla sitoutuneena vettä, kloridi-ioneja tai molempia. Kompleksiyhdisteet ovat keskenään tasapainossa. Liuosten värit ovat: [CuCl₄]²⁻ oranssi, [CuCl₃(H₂O)]⁻ keltainen, CuCl₂(H₂O)₂ tummankeltainen, [CuCl(H₂O)₅]⁺ vihreä ja [Cu(H₂O)₆]²⁺ sininen. Mikä seuraavista havainnoista on mahdollinen?",
+                choices: ["Hopeanitraatin lisäys muuttaa liuoksen värin keltaisesta vihreäksi.", "Veden lisäys muuttaa liuoksen värin tummankeltaisesta oranssiksi.", "Natriumkloridin lisäys muuttaa liuoksen värin oranssista siniseksi.", "Hopeakloridin lisäys muuttaa liuoksen värin tummankeltaisesta siniseksi.", "Kuparisulfaatin lisäys muuttaa liuoksen värin sinisestä keltaiseksi."],
                 correctIndex: 0,
               },
             ],
@@ -490,7 +505,7 @@ const EXAMS = [
             points: 5,
             type: "essay",
             limit: 1200,
-            prompt: "Hemoglobiini koostuu neljästä alayksiköstä, joista kukin sisältää hemiryhmän. Rautapitoisuus on 0,340 massaprosenttia. Laske tämän perusteella hemoglobiinin moolimassa.",
+            prompt: "Tehtävän B2 yhteenlaskettu enimmäispistemäärä on 5 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin ja kaavaliite ovat käytössä.\n\nHemoglobiini koostuu neljästä alayksiköstä, joista kukin sisältää hemiryhmän. Hemiryhmä sisältää tetrapyrrolirenkaan, jonka keskelle on liittynyt rauta hapetusasteella 2. Hemoglobiini eristettiin 20 vapaaehtoisen verinäytteistä ja puhdistettiin kiteyttämällä. Hemoglobiinin rautapitoisuus määritettiin KMnO₄-titrauksella. Rautapitoisuudeksi saatiin 0,340 massaprosenttia. Laske tämän perusteella hemoglobiinin moolimassa.",
             modelAnswer: "Hemoglobiinissa on neljä rauta-atomia. m-%(Fe) = 4 · M(Fe) / M(hemoglobiini), joten M(hemoglobiini) = 4 · M(Fe) / m-%(Fe) = 4 · 55,85 g/mol / 0,00340 = 65 706 g/mol ≈ 65 700 g/mol.",
           },
           {
@@ -499,8 +514,8 @@ const EXAMS = [
             points: 9,
             type: "essay",
             limit: 1200,
-            prompt: "Kirjoita neutraloitumisreaktioiden tasapainotetut reaktioyhtälöt olomuotomerkintöineen. Kuinka monta milligrammaa suolahappoa voidaan neutraloida yhdellä tabletilla?",
-            modelAnswer: "CaCO3(aq) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g). MgCO3(aq) + 2HCl(aq) → MgCl2(aq) + H2O(l) + CO2(g). n(CaCO3) = 0,680 g / 100,09 g/mol = 0,00679389 mol, joten n(HCl) = 0,01358778 mol. n(MgCO3) = 0,080 g / 84,32 g/mol = 0,00094877 mol, joten n(HCl) = 0,00189753 mol. n(HCl) yhteensä = 0,0154853 mol. m(HCl) = 0,0154853 mol · 36,458 g/mol = 0,56456 g ≈ 560 mg.",
+            prompt: "Tehtävän B3 yhteenlaskettu enimmäispistemäärä on 9 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin ja kaavaliite ovat käytössä.\n\nNärästyslääke sisältää antasideja, jotka neutraloivat mahahappoa eli maharauhasten katesolujen erittämää suolahappoa. Erään närästyslääkkeen imeskelytabletti sisältää 680 mg kalsiumkarbonaattia ja 80 mg magnesiumkarbonaattia. M(CaCO₃) = 100,09 g/mol ja M(MgCO₃) = 84,32 g/mol.\n\nKirjoita neutraloitumisreaktioiden tasapainotetut reaktioyhtälöt olomuotomerkintöineen. Kuinka monta milligrammaa suolahappoa voidaan neutraloida yhdellä tabletilla?",
+            modelAnswer: "CaCO₃(aq) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g). MgCO₃(aq) + 2HCl(aq) → MgCl₂(aq) + H₂O(l) + CO₂(g). n(CaCO₃) = 0,680 g / 100,09 g/mol = 0,00679389 mol, joten n(HCl) = 0,01358778 mol. n(MgCO₃) = 0,080 g / 84,32 g/mol = 0,00094877 mol, joten n(HCl) = 0,00189753 mol. n(HCl) yhteensä = 0,0154853 mol. m(HCl) = 0,0154853 mol · 36,458 g/mol = 0,56456 g ≈ 560 mg.",
           },
           {
             id: "B4",
@@ -509,12 +524,12 @@ const EXAMS = [
             type: "essay",
             limit: 2200,
             subQuestions: [
-              { id: "a", label: "a) Saanto", prompt: "Yhdisteen 3 valmistamiseen käytettiin 10,0 g yhdistettä 1 ja 10,0 g yhdistettä 2. Reaktiosta saatiin 9,01 g tuotetta 3. Laske reaktion prosentuaalinen saanto.", limit: 900 },
-              { id: "b", label: "b) Funktionaalinen ryhmä", prompt: "Mikä funktionaalinen ryhmä R on yhdisteessä 5?", limit: 200 },
-              { id: "c", label: "c) Puskuriliuos ja pH", prompt: "Tutkimuksessa valmistetaan vesiliuos, jossa on yhtä suuret ainemäärät yhdisteitä 2 ja 4. Yhdisteen 2 pKb-arvo on 3,00. Mikä väittämä on totta?", limit: 400 },
-              { id: "d", label: "d) Tarvittava massa", prompt: "Yhdiste 4 liuotetaan veteen lopputilavuuteen 0,050 l. Kuinka monta grammaa yhdistettä 4 tarvitaan, jotta oksoniumionikonsentraatio on 2,5 · 10⁻⁶ mol/l?", limit: 600 },
+              { id: "a", label: "a) Prosentuaalinen saanto", prompt: "Yhdisteen 3 valmistamiseen käytettiin 10,0 grammaa yhdistettä 1 ja 10,0 grammaa yhdistettä 2. Reaktiosta saatiin eristettyä 9,01 grammaa tuotetta 3. Laske reaktion prosentuaalinen saanto. (5 p.)", limit: 900 },
+              { id: "b", label: "b) Funktionaalinen ryhmä R", prompt: "Mikä funktionaalinen ryhmä R on yhdisteessä 5? (3 p.)\n\nValitse parhaiten soveltuva vastausvaihtoehto ja kirjoita se vastauskenttään.\n\nVaihtoehdot:\n- aldehydiryhmä\n- ketoryhmä\n- primäärinen hydroksiryhmä (hydroksyyliryhmä)\n- sekundäärinen hydroksiryhmä (hydroksyyliryhmä)\n- esteriryhmä\n- karboksyyliryhmä\n- aminoryhmä\n- amidiryhmä", limit: 300 },
+              { id: "c", label: "c) Vesiliuoksen pH ja puskuriluonne", prompt: "Tutkimuksessa valmistetaan vesiliuos, jossa on yhtä suuret ainemäärät yhdisteitä 2 ja 4. Yhdisteen 2 pKb-arvo on 3,00. (t = 25 °C)\n\nMikä seuraavista väittämistä on totta? (3 p.)\n\nValitse parhaiten soveltuva vastausvaihtoehto ja kirjoita se vastauskenttään.\n\nVaihtoehdot:\n- Liuoksen pH-arvo on 11, ja liuos toimii puskuriliuoksena.\n- Liuoksen pH-arvo on 7, ja liuos toimii puskuriliuoksena.\n- Liuoksen pH-arvo on 3, ja liuos toimii puskuriliuoksena.\n- Liuoksen pH-arvo on 11, mutta liuos ei toimi puskuriliuoksena.\n- Liuoksen pH-arvo on 7, mutta liuos ei toimi puskuriliuoksena.\n- Liuoksen pH-arvo on 3, mutta liuos ei toimi puskuriliuoksena.", limit: 500 },
+              { id: "d", label: "d) Yhdisteen 4 massa", prompt: "Yhdiste 4 liuotetaan veteen mittapullossa niin, että liuoksen lopputilavuus on 0,050 litraa. Kuinka monta grammaa yhdistettä 4 tarvitaan, jotta muodostuneen liuoksen oksoniumionikonsentraatio on 2,5 · 10⁻⁶ mol/l? Yhdisteen 2 pKb-arvo on 3,00. (t = 25 °C) (3 p.)\n\nValitse parhaiten soveltuva vastausvaihtoehto ja kirjoita se vastauskenttään.\n\nVaihtoehdot:\n- 3,4 g\n- 1,4 g\n- 0,91 g\n- 2,3 g\n- 4,4 g\n- 1,8 g", limit: 500 },
             ],
-            prompt: "Vastaa alakohdittain: a) Laske yhdisteen 3 valmistuksen prosentuaalinen saanto. b) Tunnista yhdisteen 5 funktionaalinen ryhmä. c) Päättele puskuriliuosta ja pH:ta koskeva väittämä. d) Laske yhdisteen 4 massa annetun oksoniumionikonsentraation perusteella.",
+            prompt: "Tehtävän B4 yhteenlaskettu enimmäispistemäärä on 14 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin ja kaavaliite ovat käytössä.\n\nEntakaponi (6) on Parkinsonin taudin hoidossa käytetty lääkeaine. Oheisessa kaaviossa on esitetty synteesireitti entakaponin valmistamiseksi. Vaiheessa I valmistetaan ensin yhdiste 3, joka reagoi vaiheessa II yhdisteen 5 kanssa entakaponiksi (6). Vaiheen I reaktioyhtälö ei ole tasapainotettu.\n\nYhdisteiden moolimassoja:\nM(yhdiste 1) = 103,51 g/mol\nM(yhdiste 2) = 73,14 g/mol\nM(yhdiste 3) = 140,19 g/mol\nM(yhdiste 4) = 109,60 g/mol",
             modelAnswer: "a) n(yhdiste 1) = 10,0 g / 103,51 g/mol = 0,096609 mol ja n(yhdiste 2) = 10,0 g / 73,14 g/mol = 0,136724 mol. Vaiheessa I kuluu kaksinkertainen ainemäärä yhdistettä 2 yhdisteeseen 1 nähden, joten yhdiste 2 on rajoittava tekijä. n(yhdiste 3) = 1/2 · n(yhdiste 2) = 0,068362 mol. Teoreettinen saanto on 0,068362 mol · 140,19 g/mol = 9,58367 g. Saanto-% = 9,01 g / 9,58367 g = 0,94014 ≈ 94,0 %. b) Funktionaalinen ryhmä on aldehydiryhmä. c) Liuoksen pH-arvo on 11, ja liuos toimii puskuriliuoksena. d) Tarvittava massa on 3,4 g.",
           },
           {
@@ -525,20 +540,27 @@ const EXAMS = [
             limit: 1800,
             subQuestions: [
               { id: "i", label: "i) Lähtöaineen A konsentraatiot", prompt: "Mikä oli lähtöaineen A konsentraatio kullakin mittausajanhetkellä?", limit: 900 },
-              { id: "ii", label: "ii) Keskimääräinen nopeus", prompt: "Mikä oli reaktion keskimääräinen nopeus aikavälillä 0,00–6,00 minuuttia? Ilmoita tulos yksikössä mol/(dm³ · s).", limit: 500 },
+              { id: "ii", label: "ii) Keskimääräinen reaktionopeus", prompt: "Mikä oli reaktion keskimääräinen nopeus aikavälillä 0,00–6,00 minuuttia? Ilmoita tulos yksikössä mol/(dm³ · s).", limit: 500 },
               { id: "iii", label: "iii) Hetkellinen reaktionopeus", prompt: "Mitä hetkelliselle reaktionopeudelle tapahtuu reaktion edetessä? Selitä havainto.", limit: 400 },
             ],
-            prompt: "Määritä lähtöaineen A konsentraatio mittausajanhetkillä, laske reaktion keskimääräinen nopeus aikavälillä 0,00–6,00 min ja selitä, mitä hetkelliselle reaktionopeudelle tapahtuu reaktion edetessä.",
-            modelAnswer: "i) Koska reaktio on lopussa äärettömän ajan kuluttua, muodostuneen N2:n tilavuuden suhteesta 53,4 ml:aan saadaan etenemä. [A] = (1 − re) · 0,0650 mol/dm3. Ajanhetkillä 0,00 min, 6,00 min, 12,0 min, 24,0 min ja ääretön saadaan [A] = 0,0650; 0,0435; 0,0288; 0,0131; 0 mol/dm3. ii) v = −Δc/Δt = −(0,043455 − 0,0650) mol/dm3 / ((6,00 − 0) · 60 s) = 5,98 · 10^−5 mol/(dm3 · s). iii) Nopeus pienenee, koska lähtöaineen A määrä vähenee. Tällöin lähtöainemolekyylien törmäysten määrä aikayksikössä vähenee ja reaktionopeus pienenee.",
+            prompt: "Tehtävän B5 yhteenlaskettu enimmäispistemäärä on 12 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin ja kaavaliite ovat käytössä.\n\nYhdiste A reagoi vesiliuoksessa oheisen reaktioyhtälön mukaisesti tuotteeksi B ja typeksi. A:n vesiliuos, jonka konsentraatio oli 0,0650 mol/dm³, lämmitettiin reaktorissa 50 °C:een. Reaktiota seurattiin mittaamalla muodostuneen typpikaasun tilavuus ajan funktiona.\n\nMittausarvot:\naika / min | V(N₂(g)) / ml\n0,00 | 0,00\n6,00 | 17,7\n12,0 | 29,7\n24,0 | 42,6\n\"ääretön\" | 53,4\n\nKaasun paine ja lämpötila pysyivät reaktorissa samana koko mittauksen ajan. \"Äärettömän\" ajan kuluttua reaktorissa ei ollut jäljellä yhdistettä A.",
+            modelAnswer: "i) Koska reaktio on lopussa äärettömän ajan kuluttua, muodostuneen N₂:n tilavuuden suhteesta 53,4 ml:aan saadaan etenemä. [A] = (1 − re) · 0,0650 mol/dm³. Ajanhetkillä 0,00 min, 6,00 min, 12,0 min, 24,0 min ja ääretön saadaan [A] = 0,0650; 0,0435; 0,0288; 0,0131; 0 mol/dm³. ii) v = −Δc/Δt = −(0,043455 − 0,0650) mol/dm³ / ((6,00 − 0) · 60 s) = 5,98 · 10^−5 mol/(dm³ · s). iii) Nopeus pienenee, koska lähtöaineen A määrä vähenee. Tällöin lähtöainemolekyylien törmäysten määrä aikayksikössä vähenee ja reaktionopeus pienenee.",
           },
           {
             id: "B6",
             title: "Oktapeptidin hydrolyysi",
             points: 6,
-            type: "essay",
-            limit: 1000,
-            prompt: "Päättele oktapeptidin rakenne annettujen päätyaminohappojen sekä kymotrypsiini- ja trypsiinihydrolyysin tuotteiden perusteella.",
-            modelAnswer: "Oikea rakenne: Ile – Leu – Lys – Phe – Tyr – Asp – Ala – His.",
+            type: "multiGroup",
+            scoring: { correct: 1, wrong: -0.25, blank: 0, minTask: 0 },
+            intro: "Valitse jokaisesta kohdasta parhaiten soveltuva aminohappo. Koejärjestelmän laskin ei ole tarpeen, mutta kaavaliite on käytössä.\n\nOktapeptidin kaikkien peptidisidosten hydrolyysi johtaa liuokseen, jossa on seuraavia aminohappoja: Ala, Asp, His, Leu, Lys, Phe, Tyr ja Ile. Päätyaminohappojen analyysi osoittaa, että vapaassa aminoryhmäpäässä on Ile ja vapaassa karboksyylihappopäässä His. Osittainen entsymaattinen hydrolyysi kymotrypsiinillä tuottaa kaksi tetrapeptidiä ja muita tuotteita. Kun toinen tetrapeptideistä hydrolysoidaan, liuoksessa havaitaan kolme eri dipeptidiä. Yksi dipeptideistä sisältää Ala- ja His-aminohapot, toinen Asp- ja Tyr-aminohapot, ja kolmas Asp- ja Ala-aminohapot. Osittainen hydrolyysi trypsiinillä pilkkoo oktapeptidin Lys:n jälkeisestä peptidisidoksesta tripeptidiksi ja pentapeptidiksi. Tripeptidin aminohapot ovat Leu, Lys ja Ile.\n\nMikä on oktapeptidin rakenne? Muodosta rakenne: Ile – #1# – #2# – #3# – #4# – #5# – #6# – His.",
+            questions: [
+              { prompt: "#1#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 3 },
+              { prompt: "#2#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 4 },
+              { prompt: "#3#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 5 },
+              { prompt: "#4#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 6 },
+              { prompt: "#5#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 1 },
+              { prompt: "#6#", choices: ["Ala", "Asp", "His", "Leu", "Lys", "Phe", "Tyr", "Ile"], correctIndex: 0 },
+            ],
           },
           {
             id: "B7",
@@ -546,8 +568,8 @@ const EXAMS = [
             points: 12,
             type: "essay",
             limit: 2000,
-            prompt: "Käytä oikean reunan B7-aineistoa. Esitä lähtöaineiden A ja B rakennekaavat tiivistetyssä muodossa. Kerro, kumpi 1H-NMR-spektreistä on mitattu lähtöaineesta A ja kumpi lähtöaineesta B sekä mistä vety-ytimistä spektrien piikit johtuvat.",
-            modelAnswer: "Yhdisteet ovat urea ja malonihappo. Urea voidaan merkitä H2NCONH2, CO(NH2)2 tai H2N-CO-NH2. Malonihappo voidaan merkitä HOOCCH2COOH, HO2CCH2CO2H, CH2(COOH)2, CH2(CO2H)2 tai HO-CO-CH2-CO-OH. 1H-NMR-spektri 1 vastaa ureaa: NH2-piikki on 5,5 ppm ja rakenteessa ei ole muita vetyatomeja. 1H-NMR-spektri 2 vastaa malonihappoa: CH2-piikki on 3,4 ppm ja leveä karboksyylihapporyhmän OH-piikki on 11 ppm.",
+            prompt: "Tehtävän B7 yhteenlaskettu enimmäispistemäärä on 12 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin, kaavaliite ja B7-aineisto ovat käytössä.\n\nAdolf von Baeyer syntetisoi vuonna 1864 barbituurihapon (C) kahdesta asyklisestä eli ei-rengasrakenteisesta lähtöaineesta A ja B, joiden ¹H-NMR-spektrit on esitetty synteesireaktion alapuolella. Barbituurihapon johdoksia on käytetty aiemmin rauhoittavina lääkeaineina ja unilääkkeinä.\n\nB7-aineistossa on esimerkkejä tiivistetyistä rakennekaavoista sekä ¹H-NMR-spektrien tavallisia kemiallisia siirtymiä.\n\nEsitä lähtöaineiden A ja B rakennekaavat tiivistetyssä muodossa niin, että atomien sitoutumisjärjestys on pääteltävissä rakenteesta. Kumpi esitetyistä ¹H-NMR-spektreistä on mitattu lähtöaineesta A ja kumpi lähtöaineesta B? Mistä vety-ytimistä spektrien piikit johtuvat?",
+            modelAnswer: "Yhdisteet ovat urea ja malonihappo. Urea voidaan merkitä H₂NCONH₂, CO(NH₂)₂ tai H₂N-CO-NH₂. Malonihappo voidaan merkitä HOOCCH₂COOH, HO₂CCH₂CO₂H, CH₂(COOH)₂, CH₂(CO₂H)₂ tai HO-CO-CH₂-CO-OH. ¹H-NMR-spektri 1 vastaa ureaa: NH₂-piikki on 5,5 ppm ja rakenteessa ei ole muita vetyatomeja. ¹H-NMR-spektri 2 vastaa malonihappoa: CH₂-piikki on 3,4 ppm ja leveä karboksyylihapporyhmän OH-piikki on 11 ppm.",
           },
           {
             id: "B8",
@@ -555,12 +577,12 @@ const EXAMS = [
             points: 12,
             type: "multiGroup",
             scoring: { correct: 3, wrong: -0.5, blank: 0, minTask: 0 },
-            intro: "Käytä oikean reunan B8-aineistoa ja valitse alakohdissa a–d parhaiten soveltuva vaihtoehto.",
+            intro: "Tehtävän B8 yhteenlaskettu enimmäispistemäärä on 12 pistettä ja vähimmäispistemäärä 0 pistettä. Koejärjestelmän laskin, kaavaliite ja B8-aineisto ovat käytössä.\n\nTutustu tehtävässä annettuun B8-aineistoon ja valitse alakohdissa a)–d) parhaiten soveltuva vastausvaihtoehto. Aineisto käsittelee DNA:n säännöllistä rakennetta, emäsparien geometriaa sekä keto-enoli- ja amino-iminotautomeriaa.\n\nKuvassa 2 on esitetty DNA:n teoreettisia emäspareja. Vertaa kuvan 2 emäspareja B8-aineiston kuvan 1A mukaiseen säännölliseen DNA:n rakenteeseen ja vastaa kysymyksiin a–c. Guaniinin ja tymiinin tavalliset tautomeerit eivät muodosta keskenään stabiilia DNA:n emäsparia. Kuvassa 3 on esitetty joitakin mahdollisia guaniinin ja tymiinin tautomeereja kysymystä d varten.\n\nYksittäisten kohtien pisteytys: oikea valinta = 3 p, väärä valinta = –0,5 p ja ei valintaa = 0 p.",
             questions: [
-              { prompt: "Valitse emäspari, jossa esiintyy harvinainen iminotautomeeri ja joka sopii säännölliseen DNA-rakenteeseen.", choices: ["I", "II", "III", "IV"], correctIndex: 1 },
-              { prompt: "Mikä emäspareista on todennäköisin?", choices: ["I", "II", "III", "IV"], correctIndex: 3 },
-              { prompt: "Mikä emäspareista on epätodennäköisin?", choices: ["I", "II", "III", "IV"], correctIndex: 0 },
-              { prompt: "Valitse yhdistelmä, joka muodostaa voimakkaimmin toisiinsa sitoutuneen emäsparin säännöllisessä DNA-rakenteessa.", choices: ["I ja IV", "I ja II", "III ja II", "III ja IV"], correctIndex: 0 },
+              { prompt: "a) Valitse emäspareista se, jossa esiintyy harvinainen iminotautomeeri ja joka sopii liitteen 2 kuvassa 1A esitettyyn DNA:n säännölliseen rakenteeseen. Iminoryhmä on tässä yhteydessä käsiteltävissä tautomeereissa renkaan ulkopuolella.", choices: ["I", "II", "III", "IV"], correctIndex: 1 },
+              { prompt: "b) Mikä emäspareista on todennäköisin?", choices: ["I", "II", "III", "IV"], correctIndex: 3 },
+              { prompt: "c) Mikä emäspareista on epätodennäköisin?", choices: ["I", "II", "III", "IV"], correctIndex: 0 },
+              { prompt: "d) Valitse kuvasta 3 se yhdistelmä, joka muodostaa voimakkaimmin toisiinsa sitoutuneen emäsparin kuvan 1A mukaisessa säännöllisessä DNA-rakenteessa. Emästen välinen etäisyys, niiden sijainti toisiinsa nähden, sekä DNA-ketjun rakenne säilyvät kuvan 1A kaltaisena.", choices: ["I ja IV", "I ja II", "III ja II", "III ja IV"], correctIndex: 0 },
             ],
           },
         ],
@@ -667,7 +689,7 @@ const TASK_FIGURES = {
     { src: "/exam-figures-v4/b1-enthalpy-equations.png", caption: "Kalsiumkarbonaatin hajoamisreaktion entalpiaan liittyvät reaktioentalpiat", size: "tall" },
   ],
   B4: [
-    { src: "/exam-figures-v4/b4-synthesis.png", caption: "Entakaponin synteesireitti ja moolimassat", size: "tall" },
+    { src: "/exam-figures-v4/b4-synthesis.png", caption: "Entakaponin synteesireitti", size: "tall" },
   ],
   B5: [
     { src: "/exam-figures-v4/b5-reaction-table.png", caption: "Reaktiokinetiikan reaktioyhtälö ja mittaustaulukko", size: "tall" },
@@ -910,6 +932,10 @@ function hashChoiceKey(key) {
 }
 
 function getDisplayChoices(taskId, questionIndex, choices) {
+  if (taskId === "B6") {
+    return choices.map((choice, originalIndex) => ({ choice, originalIndex }));
+  }
+
   return choices
     .map((choice, originalIndex) => ({
       choice,
