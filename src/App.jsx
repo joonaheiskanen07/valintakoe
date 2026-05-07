@@ -221,7 +221,7 @@ function GlobalStyles() {
   );
 }
 const SECTION_SECONDS = 90 * 60; // 1,5 h / osa käyttäjän toiveen mukaan
-const STORAGE_KEY = "laakis_harjoitus_v1";
+const STORAGE_KEY = "laakis_harjoitus_v3";
 
 const EXAMS = [
   {
@@ -900,18 +900,34 @@ function scoreTask(task, answers) {
   return Math.max(task.scoring.minTask ?? 0, score);
 }
 
-function getDisplayChoices(taskId, questionIndex, choices) {
-  return choices
-    .map((choice, originalIndex) => ({ choice, originalIndex }))
+function hashChoiceKey(key) {
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i += 1) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function getDisplayChoices(taskId, questionIndex, choices, correctIndex) {
+  const shuffled = choices
+    .map((choice, originalIndex) => ({
+      choice,
+      originalIndex,
+      order: hashChoiceKey(`${taskId}|${questionIndex}|${originalIndex}|laakis-v3`),
+    }))
     .sort((a, b) => {
-      const keyA = `${taskId}-${questionIndex}-${a.originalIndex}`;
-      const keyB = `${taskId}-${questionIndex}-${b.originalIndex}`;
-      let hashA = 0;
-      let hashB = 0;
-      for (let i = 0; i < keyA.length; i += 1) hashA = (hashA * 31 + keyA.charCodeAt(i)) % 9973;
-      for (let i = 0; i < keyB.length; i += 1) hashB = (hashB * 31 + keyB.charCodeAt(i)) % 9973;
-      return hashA - hashB;
+      if (a.order !== b.order) return a.order - b.order;
+      return a.originalIndex - b.originalIndex;
     });
+
+  if (shuffled.length > 1 && shuffled[0].originalIndex === correctIndex) {
+    const moveTo = ((questionIndex + taskId.charCodeAt(0) + taskId.charCodeAt(taskId.length - 1)) % (shuffled.length - 1)) + 1;
+    const [correctChoice] = shuffled.splice(0, 1);
+    shuffled.splice(moveTo, 0, correctChoice);
+  }
+
+  return shuffled;
 }
 
 function CalculatorBox() {
@@ -1146,7 +1162,7 @@ function App() {
                               <input type="radio" name={`${activeTask.id}-${i}`} checked={(state.answers[activeTask.id]?.[i] ?? "") === ""} onChange={() => updateChoice(activeTask.id, i, "")} />
                               <span>Jätän vastaamatta kysymykseen</span>
                             </label>
-                            {getDisplayChoices(activeTask.id, i, q.choices).map(({ choice, originalIndex }) => {
+                            {getDisplayChoices(activeTask.id, i, q.choices, q.correctIndex).map(({ choice, originalIndex }) => {
                               const selected = Number(state.answers[activeTask.id]?.[i]) === originalIndex;
                               const correct = originalIndex === q.correctIndex;
                               return (
