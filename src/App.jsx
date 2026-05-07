@@ -349,12 +349,12 @@ const EXAMS = [
             intro: "Valitse kunkin kohdan parhaiten soveltuva vastausvaihtoehto.",
             questions: [
               {
-                prompt: "Joidenkin kanarotujen ominaisuuksiin kuuluu lyhytjalkaisuus. Mikä on lyhytjalkaisten ja normaalijalkaisten poikasten fenotyyppijakauma, jos kaksi lyhytjalkaista yksilöä lisääntyy keskenään?",
+                prompt: "Joidenkin kanarotujen ominaisuuksiin kuuluu lyhytjalkaisuus. Lyhytjalkaisuuden aiheuttaa letaalialleeli Cp, joka kaikissa lyhytjalkaisissa yksilöissä esiintyy heterotsygoottisena. Mikä on lyhytjalkaisten ja normaalijalkaisten poikasten fenotyyppijakauma, jos kaksi lyhytjalkaista yksilöä lisääntyy keskenään?",
                 choices: ["2:1", "1:1", "3:1", "4:1"],
                 correctIndex: 0,
               },
               {
-                prompt: "Mikä on katkaisukohtaan liitettävän sekvenssin nukleotidijärjestys 5' → 3'-suunnassa?",
+                prompt: "Restriktioentsyymin (R) tunnistuskohta kohde-DNA:ssa kattaa 8 nukleotidia (5'-GTGGATCC-3'). Kohde-DNA katkeaa viivan osoittamasta kohdasta (5'-GATCCGT|GGATCCGTA-3') tuottaen viiden nukleotidin mittaisen yksijuosteisen pään. Mikä on katkaisukohtaan liitettävän sekvenssin nukleotidijärjestys 5' → 3'-suunnassa?",
                 choices: ["GGATC", "CTAGG", "GATCC", "CCTAG"],
                 correctIndex: 0,
               },
@@ -886,6 +886,7 @@ function answerStatus(task, answers) {
   return "blank";
 }
 
+
 function scoreTask(task, answers) {
   if (task.type !== "multiGroup") return null;
   const ans = answers[getTaskAnswerKey(task)] || {};
@@ -897,6 +898,20 @@ function scoreTask(task, answers) {
     else score += task.scoring.wrong;
   });
   return Math.max(task.scoring.minTask ?? 0, score);
+}
+
+function getDisplayChoices(taskId, questionIndex, choices) {
+  return choices
+    .map((choice, originalIndex) => ({ choice, originalIndex }))
+    .sort((a, b) => {
+      const keyA = `${taskId}-${questionIndex}-${a.originalIndex}`;
+      const keyB = `${taskId}-${questionIndex}-${b.originalIndex}`;
+      let hashA = 0;
+      let hashB = 0;
+      for (let i = 0; i < keyA.length; i += 1) hashA = (hashA * 31 + keyA.charCodeAt(i)) % 9973;
+      for (let i = 0; i < keyB.length; i += 1) hashB = (hashB * 31 + keyB.charCodeAt(i)) % 9973;
+      return hashA - hashB;
+    });
 }
 
 function CalculatorBox() {
@@ -1131,12 +1146,12 @@ function App() {
                               <input type="radio" name={`${activeTask.id}-${i}`} checked={(state.answers[activeTask.id]?.[i] ?? "") === ""} onChange={() => updateChoice(activeTask.id, i, "")} />
                               <span>Jätän vastaamatta kysymykseen</span>
                             </label>
-                            {q.choices.map((choice, idx) => {
-                              const selected = Number(state.answers[activeTask.id]?.[i]) === idx;
-                              const correct = idx === q.correctIndex;
+                            {getDisplayChoices(activeTask.id, i, q.choices).map(({ choice, originalIndex }) => {
+                              const selected = Number(state.answers[activeTask.id]?.[i]) === originalIndex;
+                              const correct = originalIndex === q.correctIndex;
                               return (
-                                <label key={idx} className={cls("flex cursor-pointer items-center gap-3 rounded-xl border p-3 hover:bg-slate-50", state.showSolutions && correct && "border-green-500 bg-green-50", state.showSolutions && selected && !correct && "border-red-300 bg-red-50")}>
-                                  <input type="radio" name={`${activeTask.id}-${i}`} checked={selected} onChange={() => updateChoice(activeTask.id, i, String(idx))} />
+                                <label key={originalIndex} className={cls("flex cursor-pointer items-center gap-3 rounded-xl border p-3 hover:bg-slate-50", state.showSolutions && correct && "border-green-500 bg-green-50", state.showSolutions && selected && !correct && "border-red-300 bg-red-50")}>
+                                  <input type="radio" name={`${activeTask.id}-${i}`} checked={selected} onChange={() => updateChoice(activeTask.id, i, String(originalIndex))} />
                                   <span>{choice}</span>
                                   {state.showSolutions && correct && <CheckCircle2 className="ml-auto h-4 w-4 text-green-700" />}
                                 </label>
